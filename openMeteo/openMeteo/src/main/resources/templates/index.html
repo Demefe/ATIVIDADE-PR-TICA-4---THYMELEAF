@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Open Meteo - Clima</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Arial, sans-serif;
+            min-height: 100vh;
+
+            display: flex;
+            justify-content: center;
+            align-items: center;
+
+            background: linear-gradient(160deg, #0f2027, #203a43, #2c5364);
+            color: #ffffff;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 420px;
+
+            background: rgba(255, 255, 255, 0.08);
+            backdrop-filter: blur(18px);
+
+            padding: 40px 30px;
+            border-radius: 20px;
+
+            box-shadow: 0 15px 40px rgba(0,0,0,0.4);
+
+            text-align: center;
+        }
+
+        h1 {
+            font-size: 28px;
+            margin-bottom: 10px;
+        }
+
+        p {
+            font-size: 14px;
+            opacity: 0.7;
+            margin-bottom: 30px;
+        }
+
+        form {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .input-group {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            gap: 5px;
+        }
+
+        .input-group label {
+            font-size: 13px;
+            opacity: 0.7;
+        }
+
+        .input-group input {
+            width: 100%;
+            padding: 12px 14px;
+
+            border-radius: 10px;
+            border: none;
+
+            background: rgba(255,255,255,0.1);
+            color: #ffffff;
+
+            font-size: 14px;
+
+            outline: none;
+            transition: 0.2s;
+        }
+
+        .input-group input::placeholder {
+            color: rgba(255,255,255,0.5);
+        }
+
+        .input-group input:focus {
+            background: rgba(255,255,255,0.2);
+        }
+
+
+        button {
+            margin-top: 10px;
+            padding: 14px;
+
+            border: none;
+            border-radius: 12px;
+
+            background: linear-gradient(135deg, #00c6ff, #0072ff);
+            color: white;
+
+            font-size: 16px;
+            font-weight: 600;
+
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+        }
+
+        .hint {
+            margin-top: 15px;
+            font-size: 12px;
+            opacity: 0.6;
+        }
+
+    </style>
+</head>
+<body>
+
+<div class="container">
+
+    <h1>🌤️ Clima</h1>
+    <p>Consulte o clima por coordenadas</p>
+
+    <form action="/buscar" method="get">
+
+        <div class="input-group">
+            <label>Latitude</label>
+            <input type="text" name="latitude" placeholder="Ex: -23.55" required />
+        </div>
+
+        <div class="input-group">
+            <label>Longitude</label>
+            <input type="text" name="longitude" placeholder="Ex: -46.63" required />
+        </div>
+
+        <button type="submit">Buscar clima</button>
+
+    </form>
+
+    <div class="hint">
+        Exemplo: São Paulo → Latitude: -23.55 | Longitude: -46.63
+    </div>
+
+</div>
+
+</body>
+</html>

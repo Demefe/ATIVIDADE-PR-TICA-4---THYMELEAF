@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Clima - Open Meteo</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Arial, sans-serif;
+            min-height: 100vh;
+
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+
+            padding: 40px 20px;
+
+            background: linear-gradient(160deg, #0f2027, #203a43, #2c5364);
+            color: #ffffff;
+        }
+
+
+        .voltar {
+            position: absolute;
+            top: 20px;
+            left: 30px;
+
+            color: #ffffff;
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 16px;
+
+            opacity: 0.8;
+            transition: 0.2s;
+        }
+
+        .voltar:hover {
+            opacity: 1;
+        }
+
+        .card {
+            width: 100%;
+            max-width: 420px;
+
+            background: rgba(255, 255, 255, 0.08);
+            backdrop-filter: blur(18px);
+
+            border-radius: 20px;
+            padding: 30px 25px;
+
+            box-shadow: 0 15px 40px rgba(0,0,0,0.4);
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 25px;
+        }
+
+        .header .zona {
+            font-size: 14px;
+            opacity: 0.7;
+        }
+
+        .header .hora {
+            font-size: 13px;
+            opacity: 0.6;
+        }
+
+        .temperatura {
+            text-align: center;
+            margin-bottom: 25px;
+        }
+
+        .temperatura .valor {
+            font-size: 64px;
+            font-weight: 700;
+            line-height: 1;
+        }
+
+        .temperatura .descricao {
+            margin-top: 5px;
+            font-size: 18px;
+            opacity: 0.85;
+        }
+
+        .info-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+        }
+
+
+        .info-box {
+            background: rgba(255, 255, 255, 0.07);
+            padding: 15px;
+            border-radius: 12px;
+
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+        }
+
+        .info-box span {
+            font-size: 12px;
+            opacity: 0.6;
+        }
+
+        .info-box strong {
+            font-size: 16px;
+            font-weight: 600;
+        }
+
+        .clima {
+            margin-top: 20px;
+            text-align: center;
+
+            padding: 12px;
+            border-radius: 12px;
+
+            background: rgba(255,255,255,0.1);
+            font-weight: 500;
+        }
+        /* =========================
+   ÍCONE DO CLIMA
+========================= */
+        .icone {
+            font-size: 48px;
+            margin-bottom: 10px;
+        }
+
+        .icone.sol::before {
+            content: "☀️";
+        }
+
+        .icone.nublado::before {
+            content: "⛅";
+        }
+
+        .icone.neblina::before {
+            content: "🌫️";
+        }
+
+        .icone.chuva::before {
+            content: "🌧️";
+        }
+
+        .icone.neve::before {
+            content: "❄️";
+        }
+
+        .icone.pancada::before {
+            content: "⛈️";
+        }
+
+    </style>
+</head>
+<body>
+<a href="/" class="voltar">&larr; Nova busca</a>
+
+
+<div class="card">
+
+    <div class="header">
+        <div class="zona" th:text="${climaatual.timezone}"></div>
+        <div class="hora" th:text="${climaatual.current.time}"></div>
+    </div>
+
+    <div class="temperatura">
+
+        <div class="valor" th:text="${climaatual.current.temperature_2m} + '°'"></div>
+
+        <div class="descricao">
+            <span th:if="${climaatual.current.weathercode == '0'}">Céu limpo</span>
+            <span th:if="${climaatual.current.weathercode >= '1' && climaatual.current.weathercode <= '3'}">Parcialmente nublado</span>
+            <span th:if="${climaatual.current.weathercode >= '45' && climaatual.current.weathercode <= '48'}">Neblina</span>
+            <span th:if="${climaatual.current.weathercode >= '61' && climaatual.current.weathercode <= '67'}">Chuva</span>
+            <span th:if="${climaatual.current.weathercode >= '71' && climaatual.current.weathercode <= '77'}">Neve</span>
+            <span th:if="${climaatual.current.weathercode >= '80' && climaatual.current.weathercode <= '82'}">Pancadas de chuva</span>
+        </div>
+
+    </div>
+    <div class="info-grid">
+        <div class="info-box">
+            <span>Latitude</span>
+            <strong th:text="${climaatual.latitude}"></strong>
+        </div>
+
+        <div class="info-box">
+            <span>Longitude</span>
+            <strong th:text="${climaatual.longitude}"></strong>
+        </div>
+
+        <div class="info-box">
+            <span>Vento</span>
+            <strong th:text="${climaatual.current.windspeed_10m}"></strong>
+        </div>
+
+        <div class="info-box">
+        <div class="icone"
+             th:classappend="
+            ${climaatual.current.weathercode == '0'} ? 'sol' :
+            (${climaatual.current.weathercode >= '1' && climaatual.current.weathercode <= '3'} ? 'nublado' :
+            (${climaatual.current.weathercode >= '45' && climaatual.current.weathercode <= '48'} ? 'neblina' :
+            (${climaatual.current.weathercode >= '61' && climaatual.current.weathercode <= '67'} ? 'chuva' :
+            (${climaatual.current.weathercode >= '71' && climaatual.current.weathercode <= '77'} ? 'neve' :
+            (${climaatual.current.weathercode >= '80' && climaatual.current.weathercode <= '82'} ? 'pancada' : '')
+            ))))">
+        </div>
+        </div>
+    </div>
+
+    <div class="clima">
+        <strong>Clima</strong>
+        <div th:if="${climaatual.current.weathercode == '0'}">
+            <p> Céu limpo </p>
+        </div>
+
+        <div th:if="${climaatual.current.weathercode >= '1' && climaatual.current.weathercode <= '3'}">
+            <p> Parcialmente nublado </p>
+        </div>
+
+        <div th:if="${climaatual.current.weathercode >= '45' && climaatual.current.weathercode <= '48'}">
+            <p> Neblina </p>
+        </div>
+
+        <div th:if="${climaatual.current.weathercode >= '61' && climaatual.current.weathercode <= '67'}">
+            <p> Chuva </p>
+        </div>
+
+        <div th:if="${climaatual.current.weathercode >= '71' && climaatual.current.weathercode <= '77'}">
+            <p> Neve </p>
+        </div>
+
+        <div th:if="${climaatual.current.weathercode >= '80' && climaatual.current.weathercode <= '82'}">
+            <p> Pancadas de Chuva </p>
+        </div>
+    </div>
+
+</div>
+</body>
+</html>

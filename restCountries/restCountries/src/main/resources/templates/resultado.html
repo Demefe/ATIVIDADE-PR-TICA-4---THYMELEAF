@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title th:text="${pais.name.common} + ' - RestCountries'">Resultado</title>
+
+    <style>
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Arial, sans-serif;
+            min-height: 100vh;
+
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+
+            padding: 40px 20px;
+
+            background: linear-gradient(160deg, #1c1f2b, #2c3e50, #4b6cb7);
+            color: #ffffff;
+        }
+
+        .voltar {
+            position: absolute;
+            top: 20px;
+            left: 30px;
+
+            color: #ffffff;
+            text-decoration: none;
+            font-size: 16px;
+            opacity: 0.8;
+            transition: 0.2s;
+        }
+
+        .voltar:hover {
+            opacity: 1;
+        }
+
+        .card {
+            width: 100%;
+            max-width: 800px;
+
+            background: rgba(255,255,255,0.08);
+            backdrop-filter: blur(18px);
+
+            border-radius: 20px;
+            padding: 30px;
+
+            box-shadow: 0 15px 40px rgba(0,0,0,0.4);
+
+            display: flex;
+            flex-direction: column;
+            gap: 25px;
+        }
+
+        .header {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .flag img {
+            width: 120px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+        }
+
+        .flag .sem-png {
+            width: 120px;
+            height: 80px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 10px;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            font-size: 12px;
+            opacity: 0.6;
+        }
+
+        .titulo h1 {
+            font-size: 28px;
+        }
+
+        .titulo span {
+            font-size: 14px;
+            opacity: 0.7;
+        }
+
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+        }
+
+        .info-box {
+            background: rgba(255,255,255,0.07);
+            padding: 15px;
+            border-radius: 12px;
+
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+        }
+
+        .info-box span {
+            font-size: 12px;
+            opacity: 0.6;
+        }
+
+        .info-box strong {
+            font-size: 16px;
+            font-weight: 600;
+        }
+
+        .badges {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .badge {
+            background: #00c6ff;
+            color: #003344;
+            padding: 5px 12px;
+            border-radius: 12px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+    </style>
+</head>
+<body>
+
+<a href="/" class="voltar">&larr; Nova busca</a>
+
+<div class="card">
+
+    <div class="header">
+
+        <div class="flag">
+            <img th:if="${pais.flags.png != null and pais.flags.png != 'N/A'}"
+                 th:src="${pais.flags.png}"
+                 th:alt="${pais.name.common}" />
+
+            <div class="sem-png" th:unless="${pais.flags.png != null and pais.flags.png != 'N/A'}">
+                Sem imagem
+            </div>
+        </div>
+
+        <div class="titulo">
+            <h1 th:text="${pais.name.common}"></h1>
+            <span th:text="${pais.name.official}"></span>
+        </div>
+
+    </div>
+
+    <div class="info-grid">
+
+        <div class="info-box">
+            <span>Capital</span>
+            <strong th:text="${pais.capital[0]}"></strong>
+        </div>
+
+        <div class="info-box">
+            <span>Região</span>
+            <strong th:text="${pais.region}"></strong>
+        </div>
+
+        <div class="info-box">
+            <span>Sub-região</span>
+            <strong th:text="${pais.subregion}"></strong>
+        </div>
+
+        <div class="info-box">
+            <span>População</span>
+            <strong th:text="${pais.population}"></strong>
+        </div>
+
+        <div class="info-box">
+            <span>Área</span>
+            <strong th:text="${pais.area} + ' km²'"></strong>
+        </div>
+
+    </div>
+
+</div>
+
+</body>
+</html>
